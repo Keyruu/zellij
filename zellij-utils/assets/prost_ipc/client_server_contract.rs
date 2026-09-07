@@ -959,7 +959,7 @@ pub struct NewFloatingPaneAction {
     #[prost(bool, tag = "9")]
     pub no_focus: bool,
     #[prost(bool, tag="10")]
-    pub launch_or_focus: bool,
+    pub scratchpad: bool,
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct NewTiledPaneAction {
