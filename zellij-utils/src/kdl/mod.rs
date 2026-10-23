@@ -2738,6 +2738,7 @@ impl TryFrom<(&KdlNode, &Options)> for Action {
                 near_current_pane: false,
                 no_focus: false,
                 tab_id: None,
+                scratchpad: false,
             }),
             "CloseFocusByPaneId"
             | "ToggleFocusFullscreenByPaneId"
