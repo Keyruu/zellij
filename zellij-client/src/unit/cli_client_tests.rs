@@ -9,7 +9,7 @@ use zellij_utils::cli::PromptCli;
 use zellij_utils::data::Palette;
 use zellij_utils::errors::ErrorContext;
 use zellij_utils::input::actions::Action;
-use zellij_utils::ipc::{ClientToServerMsg, ServerToClientMsg};
+use zellij_utils::ipc::{ClientToServerMsg, IpcReceiveError, ServerToClientMsg};
 use zellij_utils::pane_size::Size;
 use zellij_utils::prompt::PromptElement;
 
@@ -102,6 +102,9 @@ impl ClientOsApi for ScriptedOsApi {
             }
             std::thread::sleep(std::time::Duration::from_millis(1));
         }
+    }
+    fn try_recv_from_server(&self) -> Result<(ServerToClientMsg, ErrorContext), IpcReceiveError> {
+        self.recv_from_server().ok_or(IpcReceiveError::Disconnected)
     }
     fn handle_signals(
         &self,

@@ -534,6 +534,13 @@ impl MockScreen {
         let tab_name = None;
         let tab_index = self.last_opened_tab_index.map(|l| l + 1).unwrap_or(0);
         let should_change_focus_to_new_tab = true;
+        let _ = self.to_screen.send(ScreenInstruction::AddClient(
+            self.main_client_id,
+            false,
+            self.client_attributes.size,
+            None,
+            None,
+        ));
         std::thread::sleep(std::time::Duration::from_millis(100)); // give time for the async
                                                                    // render
         let _ = self.to_screen.send(ScreenInstruction::NewTab(
@@ -1153,6 +1160,7 @@ fn startup_layout_routes_input_after_early_cli_query_and_disconnect() {
     let writer = mock_screen.pty_writer_receiver.take().unwrap();
     let screen_thread = mock_screen.run_without_tabs();
     for event in [
+        ScreenInstruction::AddClient(1, false, Size { cols: 80, rows: 24 }, None, None),
         ScreenInstruction::NewTab(
             None,
             None,
