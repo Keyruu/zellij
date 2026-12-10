@@ -569,7 +569,7 @@ pub(crate) fn send_action_to_session(
     }
     if requested_session_name.is_none() {
         if let Some(session_name) = session_of_this_pane(1) {
-            attach_with_cli_client(cli_action, &session_name, config);
+            attach_with_cli_client(cli_action, &session_name, config, client_id);
             return;
         }
     }
