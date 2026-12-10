@@ -2458,7 +2458,12 @@ impl TryFrom<(&KdlNode, &Options)> for Action {
                     },
                     None => None,
                 };
-                if floating {
+                let scratchpad = command_metadata
+                    .and_then(|c_m| kdl_child_bool_value_for_entry(c_m, "scratchpad"))
+                    .unwrap_or(false);
+                // A scratchpad is inherently a floating pane, so `scratchpad true`
+                // alone routes here without also requiring `floating true`.
+                if floating || scratchpad {
                     Ok(Action::NewFloatingPane {
                         command: Some(run_command_action),
                         pane_name: name,
@@ -2469,6 +2474,7 @@ impl TryFrom<(&KdlNode, &Options)> for Action {
                         near_current_pane: false,
                         no_focus: false,
                         tab_id: None,
+                        scratchpad,
                     })
                 } else if in_place {
                     Ok(Action::NewInPlacePane {
@@ -2732,6 +2738,7 @@ impl TryFrom<(&KdlNode, &Options)> for Action {
                 near_current_pane: false,
                 no_focus: false,
                 tab_id: None,
+                scratchpad: false,
             }),
             "CloseFocusByPaneId"
             | "ToggleFocusFullscreenByPaneId"
@@ -10984,6 +10991,7 @@ fn context_menu_parses_explicit_targets_and_new_by_id_actions() {
                 near_current_pane: false,
                 no_focus: false,
                 tab_id: None,
+                scratchpad: false,
             }
             .into()],
             vec![ContextMenuAction::ClickedTab(ClickedTabAction::Move(
