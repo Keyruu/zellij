@@ -15017,6 +15017,45 @@ fn stack_list_orientation_survives_degroupify_groupify_cycle() {
 }
 
 #[test]
+fn vertical_stack_list_titles_center_each_member_independently() {
+    let size = Size { cols: 40, rows: 20 };
+    let layout = r#"
+        layout {
+            pane stacked=true {
+                pane name="foo" focus=true
+                pane name="terminal"
+            }
+        }
+    "#;
+    let (layout, _) = Layout::from_kdl(layout, Some("file_name.kdl".into()), None, None)
+        .unwrap()
+        .template
+        .unwrap();
+    let mut tab = create_new_tab_with_stacked_pane_list(
+        size,
+        ModeInfo::default(),
+        true,
+        Some((layout, vec![(1, None), (2, None)])),
+    );
+    let mut output = Output::default();
+    tab.render(&mut output, None).unwrap();
+    let snapshot = take_snapshot(
+        output.serialize().unwrap().get(&1).unwrap().ansi(),
+        size.rows,
+        size.cols,
+        Palette::default(),
+    );
+    let foo = snapshot.lines().find(|row| row.contains("foo")).unwrap();
+    let terminal = snapshot
+        .lines()
+        .find(|row| row.contains("terminal"))
+        .unwrap();
+    let foo_center = foo.find("foo").unwrap() + "foo".len() / 2;
+    let terminal_center = terminal.find("terminal").unwrap() + "terminal".len() / 2;
+    assert!(foo_center.abs_diff(terminal_center) <= 1, "{}", snapshot);
+}
+
+#[test]
 fn horizontal_stack_list_member_at_point_follows_entry_widths() {
     let size = Size {
         cols: 121,
