@@ -78,7 +78,7 @@ fn main() {
     {
         let config = Config::try_from(&opts).ok();
         if let Some(Command::Action(cli_action)) = opts.command {
-            commands::send_action_to_session(*cli_action, opts.session, config);
+            commands::send_action_to_session(*cli_action, opts.session, config, opts.client_id);
             std::process::exit(0);
         }
         if let Some(Command::Subscribe(subscribe_cli)) = opts.command {
@@ -168,7 +168,12 @@ fn main() {
                 border_style,
                 tab_id,
             };
-            commands::send_action_to_session(command_cli_action, opts.session, config);
+            commands::send_action_to_session(
+                command_cli_action,
+                opts.session,
+                config,
+                opts.client_id,
+            );
             std::process::exit(0);
         }
         if let Some(Command::Sessions(Sessions::Plugin {
@@ -226,7 +231,12 @@ fn main() {
                 border_style,
                 tab_id,
             };
-            commands::send_action_to_session(command_cli_action, opts.session, config);
+            commands::send_action_to_session(
+                command_cli_action,
+                opts.session,
+                config,
+                opts.client_id,
+            );
             std::process::exit(0);
         }
         if let Some(Command::Sessions(Sessions::Edit {
@@ -275,7 +285,12 @@ fn main() {
                 border_style,
                 tab_id,
             };
-            commands::send_action_to_session(command_cli_action, opts.session, config);
+            commands::send_action_to_session(
+                command_cli_action,
+                opts.session,
+                config,
+                opts.client_id,
+            );
             std::process::exit(0);
         }
         if let Some(Command::Sessions(Sessions::Pipe {
@@ -304,7 +319,12 @@ fn main() {
                 popup_capture_all_keys: false,
                 popup_outside_click: None,
             };
-            commands::send_action_to_session(command_cli_action, opts.session, config);
+            commands::send_action_to_session(
+                command_cli_action,
+                opts.session,
+                config,
+                opts.client_id,
+            );
             std::process::exit(0);
         }
     }
@@ -362,7 +382,12 @@ fn main() {
                 block_until_exit: false,
                 no_focus: false,
             };
-            commands::send_action_to_session(new_layout_cli_action, Some(session_name), config);
+            commands::send_action_to_session(
+                new_layout_cli_action,
+                Some(session_name),
+                config,
+                opts.client_id,
+            );
         } else {
             commands::start_client(opts);
         }
