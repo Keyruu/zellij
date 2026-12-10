@@ -4016,6 +4016,7 @@ pub fn send_cli_new_pane_action_with_cwd_and_no_command() {
     );
     let cli_new_pane_action = CliAction::NewPane {
         direction: None,
+        scratchpad: false,
         command: vec![],
         plugin: None,
         cwd: Some("/some/folder".into()),
